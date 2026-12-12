@@ -17,7 +17,6 @@
   --font-heading: "Sora", sans-serif;
   --font-body: "Outfit", sans-serif;
 
-  /* CONCEPT: reusable gradients stored in variables */
   --grad-brand: linear-gradient(120deg, #e42527, #ff7a3d 55%, #f9b21d);
   --grad-page: linear-gradient(135deg, #fff4f1 0%, #eef4ff 50%, #effaf3 100%);
   --grad-dark: linear-gradient(135deg, #12141a 0%, #1d2030 50%, #2a1620 100%);
@@ -56,9 +55,7 @@ h1, h2, h3 {
   margin-bottom: 15px;
 }
 
-/* ==========================================================
-   SCROLL PROGRESS BAR (width set by JS)
-   ========================================================== */
+/* SCROLL PROGRESS BAR */
 
 .scroll-progress {
   position: fixed;
@@ -69,8 +66,8 @@ h1, h2, h3 {
   background: var(--grad-brand);
   z-index: 10000;
 }
-/* HEADER */
 
+/* HEADER */
 .site-header{
   width: 100%;
   height: 90px;
@@ -99,7 +96,6 @@ h1, h2, h3 {
 }
 
 /* NAVIGATION */
-
 .logo img{
     width: 100px;
     height: auto;
@@ -167,7 +163,7 @@ h1, h2, h3 {
   transition: 0.3s ease;
 }
 
-/* hamburger turns into an X when menu is open (aria-expanded set by JS) */
+/* hamburger turns into an X when menu is open */
 .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -192,10 +188,7 @@ h1, h2, h3 {
   .nav-cta { display: none; }
 }
 
-/* ==========================================================
-   SCROLL-REVEAL (JS adds these classes)
-   ========================================================== */
-
+/* SCROLL-REVEAL */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
@@ -208,7 +201,6 @@ h1, h2, h3 {
 }
 
 /* MAIN HERO SECTION */
-
 .main-hero{
   width: 100%;
   min-height: 100vh;
@@ -222,7 +214,6 @@ h1, h2, h3 {
   position: relative;
   overflow: hidden;
 
-  /* CONCEPT: animated gradient = oversized gradient + moving background-position */
   background: linear-gradient(120deg, #fcebe7, #e3ecfb, #e5fbfb, #fef7e4);
   background-size: 300% 300%;
   animation: gradientShift 14s ease infinite;
@@ -251,7 +242,6 @@ h1, h2, h3 {
 
 
 /* HERO TEXT */
-
 .hero-text {
   width: 100%;
   max-width: 600px;
@@ -376,7 +366,6 @@ h1, h2, h3 {
 @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
 /* SCROLL INDICARTOR */
-
 .scroll-down {
   position: absolute;
   bottom: 25px;
@@ -391,7 +380,6 @@ h1, h2, h3 {
 .scroll-down:hover { color: var(--accent-red); }
 
 /* ZOHO LOGO ANIMATION */
-
 .logo-container{
   display: flex;
   align-items: center;
@@ -459,8 +447,8 @@ h1, h2, h3 {
   .hero-content { grid-template-columns: 1fr; }
   .Box { width: 70px; height: 90px; font-size: 56px; border-radius: 16px; }
 }
-/* ABOUT SECTION */
 
+/* ABOUT SECTION */
 .about-section {
   width: 100%;
   min-height: 75vh;
@@ -534,7 +522,6 @@ h1, h2, h3 {
 
 
 /* Products-section */
-
 .products-section {
   width: 100%;
   padding: 100px 7%;
@@ -542,7 +529,6 @@ h1, h2, h3 {
 }
 
 /* Section Heading */
-
 .products-section .section-heading {
   max-width: 900px;
   margin: 0 auto 20px;
@@ -562,7 +548,6 @@ h1, h2, h3 {
 }
 
 /* Product Search */
-
 .product-search { max-width: 500px; margin: 0 auto 25px; }
 
 
@@ -654,7 +639,6 @@ h1, h2, h3 {
   margin-bottom: 25px;
 }
 
-/* CONCEPT: :nth-child(4n + x) picks every 4th card to rotate colours */
 .product-card:nth-child(4n + 1) .app-icon { background: linear-gradient(135deg, #ffe4df, #fff1ef); color: var(--accent-red); }
 .product-card:nth-child(4n + 2) .app-icon { background: linear-gradient(135deg, #d6f0e1, #eaf6ef); color: var(--accent-green); }
 .product-card:nth-child(4n + 3) .app-icon { background: linear-gradient(135deg, #d3e8fa, #eaf4fc); color: var(--accent-blue); }
@@ -685,7 +669,6 @@ h1, h2, h3 {
 @media (max-width: 550px)  { .product-container { grid-template-columns: 1fr; } }
 
 /* ZOHO ONE */
-
 .zoho-one-section {
   width: 100%;
   padding: 110px 7%;
@@ -779,7 +762,6 @@ h1, h2, h3 {
 }
 
 /* CORE VALUES & PRIVACY SECTION */
-
 .values-section {
     width: 100%;
     padding: 100px 7%;
@@ -853,7 +835,6 @@ h1, h2, h3 {
 }
 
 /* RESPONSIVE DESIGN */
-
 @media (max-width: 800px) {
     .values-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -871,7 +852,6 @@ h1, h2, h3 {
 }
 
 /* STATS SECTION */
-
 .stats-section {
   width: 100%;
   padding: 110px 7%;
@@ -934,7 +914,6 @@ h1, h2, h3 {
 }
 
 /* FOOTER */
-
 .site-footer {
   width: 100%;
   padding: 75px 7% 25px;
@@ -1066,7 +1045,6 @@ h1, h2, h3 {
 }
 
 /*  BACK TO TOP  */
-
 .back-to-top {
   position: fixed;
   right: 24px;
@@ -1091,7 +1069,6 @@ h1, h2, h3 {
 .back-to-top:hover { transform: translateY(-4px); }
 
 /* ACCESSIBILITY: respect "reduce motion" system setting */
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
