@@ -1,7 +1,3 @@
-//    0. SHARED HELPERS
-//    CONCEPT: arrow functions, querySelector / querySelectorAll,
-//    and "feature detection" for the reduced-motion setting.
-
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
@@ -23,8 +19,6 @@ menuToggle.addEventListener("click", () => setMenu(!navbar.classList.contains("a
 // Close the menu after tapping a link
 $$("a", navbar).forEach((link) => link.addEventListener("click", () => setMenu(false)));
 
-// --- 1b. Shrinking header, progress bar and back-to-top button ---
-// One scroll listener drives three effects. Fewer listeners = better performance.
 const siteHeader = $("#siteHeader");
 const progressBar = $("#scrollProgress");
 const backToTop = $("#backToTop");
@@ -38,15 +32,13 @@ function onScroll() {
   progressBar.style.width = `${(scrollTop / maxScroll) * 100}%`; // template literal
 }
 
-// { passive: true } tells the browser we won't block scrolling, so it stays smooth
+
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll(); // run once on load so the state is right if the page opens mid-scroll
 
 backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// --- 1c. Highlight the nav link of the section currently on screen ---
-// CONCEPT: IntersectionObserver. The browser tells you when an element enters
-// or leaves the viewport, with no scroll maths needed.
+
 const navLinks = $$("a", navbar);
 const sections = $$("main section[id]");
 
@@ -65,13 +57,10 @@ const sectionObserver = new IntersectionObserver(
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-/* ----------------------------------------------------------
-   2. HERO
-   CONCEPTS: async-style timing with setTimeout, arrays, string slicing,
-   mouse events (mousemove / mouseleave), event.clientX, getBoundingClientRect.
-   ---------------------------------------------------------- */
+/*  HERO  */
 
-// --- 2a. Typing effect ---
+
+// Typing effect 
 const typedText = $("#typedText");
 const words = ["More.", "Faster.", "Together.", "Smarter."];
 let wordIndex = 0;
@@ -81,7 +70,7 @@ let deleting = false;
 function typeLoop() {
   const word = words[wordIndex];
 
-  // slice(0, n) gives the first n letters, so growing n "types", shrinking n "deletes"
+
   charIndex += deleting ? -1 : 1;
   typedText.textContent = word.slice(0, charIndex);
 
@@ -105,7 +94,7 @@ if (prefersReducedMotion) {
   typeLoop();
 }
 
-// --- 2b. Hero image tilts toward the mouse (3D tilt) ---
+
 const heroSection = $("#home");
 const heroImg = $("#heroImage img");
 
@@ -122,9 +111,6 @@ heroSection.addEventListener("mouseleave", () => {
   heroImg.style.transform = "rotateY(0) rotateX(0)";
 });
 
-// --- 2c. Ripple effect on buttons ---
-// CONCEPT: creating elements with JS (createElement), event.target vs currentTarget,
-// and removing them again so the DOM doesn't fill up with junk.
 $$(".btn, .zoho-one-btn").forEach((button) => {
   button.addEventListener("click", (e) => {
     const rect = button.getBoundingClientRect();
@@ -142,22 +128,15 @@ $$(".btn, .zoho-one-btn").forEach((button) => {
 });
 
 
-/* ----------------------------------------------------------
-   3. ABOUT
-   CONCEPTS: scroll-reveal with IntersectionObserver (reused for all
-   sections), progressive enhancement, mouse-follow 3D tilt on cards.
-   ---------------------------------------------------------- */
+/* ABOUT */
 
-// --- 3a. Scroll reveal. Used by About, Products, Values, Stats and more. ---
-// We add the .reveal class from JS (not HTML) on purpose. If JS fails to load,
-// nothing is hidden. That idea is called PROGRESSIVE ENHANCEMENT.
 const revealTargets = $$(
   ".section-heading, .about-card, .product-card, .zoho-one-content, .value-card, .stats-heading, .stat-card"
 );
 
 revealTargets.forEach((el, i) => {
   el.classList.add("reveal");
-  // Stagger siblings: each card in a row waits a little longer than the previous one
+  // each card in a row waits a little longer than the previous one
   const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal") || revealTargets.includes(c));
   el.style.transitionDelay = `${siblings.indexOf(el) * 0.12}s`;
 });
@@ -183,7 +162,6 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// --- 3b. 3D tilt on the About cards ---
 $$(".about-card").forEach((card) => {
   card.addEventListener("mousemove", (e) => {
     if (prefersReducedMotion) return;
@@ -199,23 +177,18 @@ $$(".about-card").forEach((card) => {
 });
 
 
-/* ----------------------------------------------------------
-   4. PRODUCTS
-   CONCEPTS: the "state" idea (variables that describe the UI), input event,
-   data-* attributes (dataset), Array methods, one render function that
-   rebuilds the view from state, debouncing, event delegation.
-   ---------------------------------------------------------- */
+/* PRODUCTS */
 const searchInput = $("#productSearch");
 const filterButtons = $$(".filter-btn");
 const productCards = $$(".product-card");
 const productCount = $("#productCount");
 const productContainer = $("#productContainer");
 
-// STATE: the only two things that decide which cards show
+
 let activeFilter = "all";
 let searchTerm = "";
 
-// RENDER: always recompute from state. This is how React/Vue think too.
+
 function renderProducts() {
   let visible = 0;
 
@@ -236,7 +209,7 @@ function renderProducts() {
       : `Showing ${visible} of ${productCards.length} apps`;
 }
 
-// Debounce: wait until the user stops typing for 200ms before doing work.
+
 function debounce(fn, wait = 200) {
   let timer;
   return (...args) => {
@@ -253,7 +226,7 @@ searchInput.addEventListener(
   })
 );
 
-// EVENT DELEGATION: one listener on the parent instead of one per button
+// EVENT DELEGATION
 $(".product-filters").addEventListener("click", (e) => {
   const btn = e.target.closest(".filter-btn");
   if (!btn) return; // click wasn't on a button
@@ -265,11 +238,7 @@ $(".product-filters").addEventListener("click", (e) => {
 
 renderProducts(); // initial paint
 
-/* ----------------------------------------------------------
-   5. COUNT-UP NUMBERS (used by Zoho One and Stats)
-   CONCEPTS: requestAnimationFrame, easing functions, parseInt,
-   reading data-* attributes, reusing one observer for many elements.
-   ---------------------------------------------------------- */
+/* COUNT-UP NUMBERS (used by Zoho One and Stats) */
 function animateCounter(el) {
   const target = parseInt(el.dataset.target, 10);
   const suffix = el.dataset.suffix || "";
@@ -282,7 +251,7 @@ function animateCounter(el) {
   }
 
   function frame(now) {
-    const progress = Math.min((now - start) / duration, 1); // 0 .. 1
+    const progress = Math.min((now - start) / duration, 1); 
     const eased = 1 - Math.pow(1 - progress, 3);            // easeOutCubic: fast start, soft landing
     el.textContent = Math.round(target * eased) + suffix;
 
@@ -306,11 +275,7 @@ const counterObserver = new IntersectionObserver(
 
 $$(".counter").forEach((el) => counterObserver.observe(el));
 
-/* ----------------------------------------------------------
-   6. ZOHO ONE
-   CONCEPTS: parallax (moving background with scroll), CSS custom
-   properties set from JS, linear interpolation of a value.
-   ---------------------------------------------------------- */
+/* ZOHO ONE */
 const zohoOne = $("#zoho-one");
 
 window.addEventListener(
@@ -327,11 +292,7 @@ window.addEventListener(
   { passive: true }
 );
 
-/* ----------------------------------------------------------
-   7. VALUES
-   CONCEPTS: toggling state on click, "only one active" pattern,
-   keyboard accessibility (tabindex, role, keydown).
-   ---------------------------------------------------------- */
+/* VALUES */
 const valueCards = $$(".value-card");
 
 function selectValue(card) {
@@ -341,7 +302,7 @@ function selectValue(card) {
 }
 
 valueCards.forEach((card) => {
-  // Make the cards usable with the keyboard too, not only the mouse
+
   card.setAttribute("tabindex", "0");
   card.setAttribute("role", "button");
 
@@ -354,20 +315,14 @@ valueCards.forEach((card) => {
   });
 });
 
-/* ----------------------------------------------------------
-   8. FOOTER
-   CONCEPTS: form submit event, preventDefault, regular expressions,
-   input validation, Date object, giving user feedback in the UI.
-   ---------------------------------------------------------- */
+/* FOOTER */
 
-// Current year, so you never edit the copyright by hand again
 $("#year").textContent = new Date().getFullYear();
 
 const newsletterForm = $("#newsletterForm");
 const emailInput = $("#newsletterEmail");
 const formMessage = $("#formMessage");
 
-// A simple email pattern: something@something.something (no spaces)
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function showMessage(text, type) {
@@ -386,7 +341,7 @@ newsletterForm.addEventListener("submit", (e) => {
   } else if (!emailPattern.test(email)) {
     showMessage("That doesn't look like a valid email.", "error");
   } else {
-    // A real site would send this to a server with fetch(). Here we just simulate it.
+
     showMessage(`Thanks! We'll write to ${email} soon.`, "success");
     newsletterForm.reset();
   }
